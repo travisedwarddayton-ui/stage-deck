@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>stage-deck</title>
+<link rel="stylesheet" href="deck.css" />
+</head>
+<body>
+  <script>
+    // surface CEF runtime errors to the service log (no devtools in OBS browser source)
+    function _log(msg){ try{ fetch("/clientlog",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({msg:String(msg)})}); }catch(e){} }
+    window.onerror = (m,src,l,c) => _log(`ERR ${m} @${l}:${c}`);
+    window.addEventListener("unhandledrejection", (e)=> _log("REJECT "+(e.reason&&e.reason.stack||e.reason)));
+    window.addEventListener("load", ()=> _log(`loaded; ForceGraph=${typeof window.ForceGraph}`));
+  </script>
+  <!-- opaque backdrop with a circular hole on the right; camera shows through it -->
+  <div id="matte"></div>
+  <!-- Animated LangGraph (glass tiles), left side -->
+  <div id="graph"></div>
+  <div id="graph-title" class="graph-title hidden"></div>
+  <!-- ring framing the talking-head circle -->
+  <div id="ring"></div>
+
+  <script src="vendor/force-graph.min.js" onerror="window.__noForceGraph=true"></script>
+  <script src="graph.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>
