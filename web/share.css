@@ -1,0 +1,29 @@
+/* stage-deck · screen-share overlay — transparent so the desktop shows through;
+   a dark rounded "webcam card" with a circular hole frames the (square-cropped)
+   talking-head camera in the top-right corner, with the glowing ring. */
+:root{
+  --cx:2172px; --cy:388px; --cr:380px;  /* same circle as the talking-head scene */
+  --sq:800px;                            /* dark card size (covers the square camera) */
+  --card:#0a0f14;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;background:transparent}
+
+/* dark rounded card with a circular hole — covers the camera's square corners */
+#card{
+  position:fixed; z-index:1; pointer-events:none;
+  left:calc(var(--cx) - var(--sq)/2); top:calc(var(--cy) - var(--sq)/2);
+  width:var(--sq); height:var(--sq); border-radius:60px;
+  background:var(--card);
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+  -webkit-mask:radial-gradient(circle var(--cr) at center, transparent calc(var(--cr) - 1px), #000 var(--cr));
+          mask:radial-gradient(circle var(--cr) at center, transparent calc(var(--cr) - 1px), #000 var(--cr));
+}
+/* glowing ring framing the talking-head circle */
+#ring{
+  position:fixed; z-index:2; pointer-events:none; border-radius:50%;
+  left:calc(var(--cx) - var(--cr)); top:calc(var(--cy) - var(--cr));
+  width:calc(var(--cr)*2); height:calc(var(--cr)*2);
+  border:5px solid rgba(57,208,255,.55);
+  box-shadow:0 0 46px rgba(57,208,255,.28), inset 0 0 60px rgba(0,0,0,.45);
+}
